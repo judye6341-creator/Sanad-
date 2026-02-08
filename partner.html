@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Medical Partners | Sanad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="partner.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤝</text></svg>">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""/>
+</head>
+<body>
+ 
+    <header class="site-header">
+        <div class="container">
+            <div class="header-wrapper">
+                <div class="brand-logo">
+                    <img src="1.png" alt="Sanad - Your First Health Support" class="logo-img">
+                    <div class="brand-text">
+                        <h1 class="brand-name">Sanad</h1>
+                        <p class="brand-tagline">Your First Health Support</p>
+                    </div>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-item">Home</a></li>
+                        <li><a href="Packages.html" class="nav-item">Packages</a></li>
+                        <li><a href="partner.html" class="nav-item active">Our Partners</a></li>
+                        <li><a href="index.html#about" class="nav-item">About Sanad</a></li>
+                        <li><a href="#footer" class="nav-item">Contact Us</a></li>
+                    </ul>
+                </nav>
+                
+                <a href="partner.html">
+                    <button id="doctorBtn" class="cta-btn doctor-cta">
+                        <i class="fas fa-user-md"></i> Become a partner
+                    </button>
+                </a>
+            </div>
+        </div>
+    </header>
+    <section class="filters-section">
+        <div class="container">
+            <h2 class="section-title">Find Partners Near You</h2>
+            <p class="section-subtitle">Filter partners by category, specialty, or location</p>
+            
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="category-filter" class="filter-label">
+                        <i class="fas fa-filter"></i> Category
+                    </label>
+                    <select id="category-filter" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="doctor">Doctors</option>
+                        <option value="lab">Medical Laboratories</option>
+                        <option value="pharmacy">Pharmacies</option>
+                        <option value="hospital">Hospitals</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="specialty-filter" class="filter-label">
+                        <i class="fas fa-stethoscope"></i> Specialty
+                    </label>
+                    <select id="specialty-filter" class="filter-select">
+                        <option value="all">All Specialties</option>
+                        <option value="general surgery">General Surgery</option>
+                        <option value="orthopedics">Orthopedics</option>
+                        <option value="dentistry">Dentistry</option>
+                        <option value="medical analysis">Medical Analysis</option>
+                        <option value="endoscopy">Endoscopy</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="location-filter" class="filter-label">
+                        <i class="fas fa-map-marker-alt"></i> Location
+                    </label>
+                    <select id="location-filter" class="filter-select">
+                        <option value="all">All Locations</option>
+                        <option value="mahalla">Al Mahalla Al Kubra</option>
+                        <option value="cairo">Cairo</option>
+                        <option value="giza">Giza</option>
+                        <option value="alexandria">Alexandria</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-secondary" id="reset-filters">
+                    <i class="fas fa-redo"></i> Reset Filters
+                </button>
+            </div>
+            
+            <div class="filter-results">
+                <p id="results-count">Showing <span>6</span> verified partners</p>
+            </div>
+        </div>
+    </section>
+    <section class="partners-listing">
+        <div class="container">
+            <div class="partners-grid" id="partners-container">
+            
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">Find Partners on Map</h2>
+            <p class="section-subtitle">Click on any marker to see partner details</p>
+            
+            <div class="map-container">
+                <div id="partners-map"></div>
+                <div class="map-legend">
+                    <h4>Map Legend</h4>
+                    <div class="legend-item">
+                        <span class="legend-marker doctor-marker"></span>
+                        <span>Doctors</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker lab-marker"></span>
+                        <span>Laboratories</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker pharmacy-marker"></span>
+                        <span>Pharmacies</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker hospital-marker"></span>
+                        <span>Hospitals</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-instructions">
+                <i class="fas fa-info-circle"></i>
+                <p>Click on any marker to see partner details. Zoom in/out to explore different areas.</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Our Partners?</h2>
+            <p class="section-subtitle">Exclusive benefits for Sanad subscribers</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <h3>Exclusive Discounts</h3>
+                    <p>Enjoy special discounts on consultations, procedures, and medications available only to Sanad subscribers.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Verified Quality</h3>
+                    <p>All partners undergo rigorous verification to ensure they meet our high standards of medical care and service.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Priority Access</h3>
+                    <p>Get priority appointments and faster service at our partner healthcare facilities.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Nationwide Network</h3>
+                    <p>Access our network of partners across Egypt, with options available in major cities and governorates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="become-partner" id="become-partner">
+        <div class="container">
+            <div class="partner-cta-content">
+                <div class="partner-cta-text">
+                    <h2 class="section-title">Become Sanad's Partner</h2>
+                    <p>Join our network of trusted healthcare providers and offer exclusive benefits to thousands of Sanad subscribers across Egypt.</p>
+                    
+                    <div class="partner-benefits">
+                        <h3>Benefits for Healthcare Providers:</h3>
+                        <ul>
+                            <li><i class="fas fa-user-plus"></i> Access to engaged health-conscious subscribers</li>
+                            <li><i class="fas fa-chart-line"></i> Increased patient volume and visibility</li>
+                            <li><i class="fas fa-digital-tachograph"></i> Digital health records integration</li>
+                            <li><i class="fas fa-bullhorn"></i> Featured listing on our platform</li>
+                            <li><i class="fas fa-handshake"></i> Partnership with Egypt's leading digital health platform</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="partner-requirements">
+                        <p><strong>Note:</strong> Partnerships are subject to review and approval based on credentials, facility standards, and service quality.</p>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="become-partner-btn">
+                        <i class="fas fa-handshake"></i> Apply Now
+                    </button>
+                </div>
+                
+               
+        </div>
+    </section>
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="Home.html" class="logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>Sanad</span>
+                    </a>
+                    <p class="footer-tagline">Connecting you with trusted healthcare across Egypt.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Platform</h4>
+                        <ul>
+                            <li><a href="Home.html">Home</a></li>
+                            <li><a href="Home.html#web-plans">Plans</a></li>
+                            <li><a href="Packages.html">Packages</a></li>
+                            <li><a href="Our%20parterns.html">Our Partners</a></li>
+                            <li><a href="Home.html#about">About Sanad</a></li>
+                            <li><a href="#footer">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#footer">Contact Us</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Contact</h4>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-phone"></i> +20 1280144318</li>
+                            <li><i class="fas fa-envelope"></i> partners@sanad.com</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Cairo, Egypt</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sanad. All rights reserved. Partner listings are for informational purposes only.</p>
+                <p class="disclaimer">All medical information is provided by partners. Please consult with healthcare providers for medical advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+    <script src="partner.js"></script>
+</body>
+</html>

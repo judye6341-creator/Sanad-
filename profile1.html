@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanad - Emergency Medical ID</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="profile1.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+     <div class="page-container">
+        <header class="site-header">
+            <div class="container">
+                <div class="header-wrapper">
+                    <div class="brand-logo">
+                        <img src="1.png" alt="Sanad - Your First Health Support" class="logo-img">
+                        <div class="brand-text">
+                            <h1 class="bn">Sanad</h1>
+                            <p class="brand-tagline">Your First Health Support</p>
+                        </div>
+                    </div>
+                    
+                    <nav class="main-nav">
+                        <ul class="nav-list">
+                            <li><a href="index.html" class="nav-item">Home</a></li>
+                            <li><a href="profile1.html" class="nav-item">My Dashboard</a></li>
+                            <li><a href="Packages.html" class="nav-item">Packages</a></li>
+                            <li><a href="partner.html" class="nav-item">Our Partners</a></li>
+                            <li><a href="index.html#about" class="nav-item">About Sanad</a></li>
+                            <li><a href="#footer" class="nav-item">Contact Us</a></li>
+                        </ul>
+                    </nav>
+                    <a href="index.html">
+                    <button id="logout-btn" class="cta-btn logout-cta">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Emergency Data Edit Modal -->
+        <div id="edit-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <i class="fas fa-edit"></i>
+                    <h2>Edit Emergency Information</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="emergency-form">
+                        <div class="form-group">
+                            <label for="patient-name"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="patient-name" placeholder="Enter patient's full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="patient-age"><i class="fas fa-birthday-cake"></i> Age</label>
+                            <input type="text" id="patient-age" placeholder="Enter age">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="medical-condition"><i class="fas fa-exclamation-circle"></i> Medical Condition</label>
+                            <input type="text" id="medical-condition" placeholder="Enter medical condition">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="emergency-phone"><i class="fas fa-phone-alt"></i> Emergency Contact</label>
+                            <input type="tel" id="emergency-phone" placeholder="Enter emergency phone number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="secondary-contact"><i class="fas fa-phone"></i> Secondary Contact</label>
+                            <input type="tel" id="secondary-contact" placeholder="Enter secondary phone number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="allergies"><i class="fas fa-allergies"></i> Known Allergies</label>
+                            <textarea id="allergies" placeholder="List known allergies"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="blood-type"><i class="fas fa-tint"></i> Blood Type</label>
+                            <select id="blood-type">
+                                <option value="">Select Blood Type</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="medications"><i class="fas fa-pills"></i> Current Medications</label>
+                            <textarea id="medications" placeholder="List current medications"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="doctor-notes"><i class="fas fa-stethoscope"></i> Doctor Notes</label>
+                            <textarea id="doctor-notes" placeholder="Important medical notes"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary modal-close-btn">Cancel</button>
+                    <button id="save-changes" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Content -->
+        <section id="dashboard" class="dashboard-section">
+
+                <!-- Dashboard Navigation -->
+                <div class="dashboard-nav">
+                    <button class="dashboard-nav-btn active" data-section="emergency">
+                        <i class="fas fa-user-md"></i>
+                        <span>Emergency Info</span>
+                    </button>
+                    <button class="dashboard-nav-btn" data-section="instructions">
+                        <i class="fas fa-first-aid"></i>
+                        <span>Instructions</span>
+                    </button>
+                    <button class="dashboard-nav-btn" data-section="medical">
+                        <i class="fas fa-file-medical-alt"></i>
+                        <span>Medical History</span>
+                    </button>
+                    <button class="dashboard-nav-btn" data-section="qr">
+                        <i class="fas fa-qrcode"></i>
+                        <span>My QR Code</span>
+                    </button>
+                    <button id="edit-info-btn" class="dashboard-nav-btn edit">
+                        <i class="fas fa-edit"></i>
+                        <span>Edit Information</span>
+                    </button>
+                </div>
+                
+                <!-- Dashboard Sections -->
+                <div class="dashboard-sections">
+                    
+                    <!-- Emergency Info Section -->
+                    <section id="emergency-section" class="dashboard-section-content active">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-id-card"></i> Emergency Information</h3>
+                                <div class="qr-badge">
+                                    <i class="fas fa-qrcode"></i>
+                                    <span>Active QR Code</span>
+                                </div>
+                            </div>
+                            
+                            <div class="patient-grid">
+                                <div class="info-card">
+                                    <div class="info-label">
+                                        <i class="fas fa-user"></i> Full Name
+                                    </div>
+                                    <div class="info-value" id="display-name">Jody Fathy El-Atar</div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <div class="info-label">
+                                        <i class="fas fa-birthday-cake"></i> Age
+                                    </div>
+                                    <div class="info-value" id="display-age">17 years old</div>
+                                </div>
+                                
+                                <div class="info-card highlight">
+                                    <div class="info-label">
+                                        <i class="fas fa-exclamation-circle"></i> Medical Condition
+                                    </div>
+                                    <div class="info-value">
+                                        <span class="condition-tag" id="display-condition">Type 1 Diabetes</span>
+                                        <div class="condition-desc" id="display-condition-note">Insulin-dependent</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <div class="info-label">
+                                        <i class="fas fa-tint"></i> Blood Type
+                                    </div>
+                                    <div class="info-value" id="display-blood-type">O+</div>
+                                </div>
+                                
+                                <div class="info-card emergency">
+                                    <div class="info-label">
+                                        <i class="fas fa-phone-alt"></i> Emergency Contact
+                                    </div>
+                                    <div class="info-value">
+                                        <a href="tel:+201234567890" class="contact-link" id="display-phone">
+                                            <i class="fas fa-phone"></i> +20 123 456 7890
+                                        </a>
+                                        <div class="contact-note">Primary Guardian</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <div class="info-label">
+                                        <i class="fas fa-allergies"></i> Known Allergies
+                                    </div>
+                                    <div class="info-value" id="display-allergies">Penicillin (Anaphylaxis)</div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-footer">
+                                <button id="emergency-btn" class="btn btn-emergency">
+                                    <i class="fas fa-bell"></i>
+                                    <span>Trigger Emergency Alert</span>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Instructions Section -->
+                    <section id="instructions-section" class="dashboard-section-content">
+                        <div class="alert-card">
+                            <div class="alert-header">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <h3>Critical Information: Patient has Type 1 Diabetes</h3>
+                            </div>
+                            <p>This patient is insulin-dependent. Rapid blood sugar assessment is crucial in any emergency situation.</p>
+                        </div>
+                        
+                        <div class="scenarios-grid">
+                            <div class="scenario-card">
+                                <div class="scenario-title green">
+                                    <i class="fas fa-check-circle"></i>
+                                    <h4>If Patient is CONSCIOUS</h4>
+                                </div>
+                                
+                                <div class="scenario-content">
+                                    <div class="scenario-section">
+                                        <h5><i class="fas fa-tint low-icon"></i> Blood Sugar is LOW (Hypoglycemia)</h5>
+                                        <div class="steps">
+                                            <div class="step">
+                                                <div class="step-num">1</div>
+                                                <div class="step-text">Ask patient if they can swallow safely</div>
+                                            </div>
+                                            <div class="step">
+                                                <div class="step-num">2</div>
+                                                <div class="step-text">Give 15-20g of fast-acting carbohydrates</div>
+                                            </div>
+                                            <div class="step">
+                                                <div class="step-num">3</div>
+                                                <div class="step-text">Wait 15 minutes, then recheck blood sugar</div>
+                                            </div>
+                                            <div class="step">
+                                                <div class="step-num">4</div>
+                                                <div class="step-text">Repeat if blood sugar remains below 70 mg/dL</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="scenario-section">
+                                        <h5><i class="fas fa-tint high-icon"></i> Blood Sugar is HIGH (Hyperglycemia)</h5>
+                                        <div class="steps">
+                                            <div class="step">
+                                                <div class="step-num">1</div>
+                                                <div class="step-text">Check for ketones if possible</div>
+                                            </div>
+                                            <div class="step">
+                                                <div class="step-num">2</div>
+                                                <div class="step-text">If ketones present, seek immediate medical help</div>
+                                            </div>
+                                            <div class="step">
+                                                <div class="step-num">3</div>
+                                                <div class="step-text">Encourage water if patient can drink safely</div>
+                                            </div>
+                                            <div class="step">
+                                                <div class="step-num">4</div>
+                                                <div class="step-text">Do NOT give insulin unless directed</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="scenario-card">
+                                <div class="scenario-title red">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <h4>If Patient is UNCONSCIOUS</h4>
+                                </div>
+                                
+                                <div class="scenario-content">
+                                    <div class="scenario-section">
+                                        <h5><i class="fas fa-check green-icon"></i> DO IMMEDIATELY</h5>
+                                        <div class="steps">
+                                            <div class="step">
+                                                <div class="step-num">1</div>
+                                                <div class="step-text"><strong>Call emergency services</strong></div>
+                                            </div>
+                                            <div class="step">
+                                                <div class="step-num">2</div>
+                                                <div class="step-text">Check airway, breathing, and circulation</div>
+                                            </div>
+                                            <div class="step">
+                                                <div class="step-num">3</div>
+                                                <div class="step-text">Check for medical alert jewelry</div>
+                                            </div>
+                                            <div class="step">
+                                                <div class="step-num">4</div>
+                                                <div class="step-text">If trained, administer glucagon if available</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="scenario-section">
+                                        <h5><i class="fas fa-times red-icon"></i> DO NOT DO</h5>
+                                        <div class="steps danger">
+                                            <div class="step">
+                                                <div class="step-num">!</div>
+                                                <div class="step-text"><strong>Do NOT give anything by mouth</strong></div>
+                                            </div>
+                                            <div class="step">
+                                                <div class="step-num">!</div>
+                                                <div class="step-text">Do NOT administer insulin</div>
+                                            </div>
+                                            <div class="step">
+                                                <div class="step-num">!</div>
+                                                <div class="step-text">Do NOT attempt to check blood sugar if it causes delay</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contacts-card">
+                            <h4><i class="fas fa-phone-alt"></i> Emergency Contacts</h4>
+                            <div class="contacts-list">
+                                <div class="contact-item">
+                                    <div class="contact-type">Primary Guardian</div>
+                                    <div class="contact-number" id="display-contact-1">+20 123 456 7890</div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-type">Secondary Contact</div>
+                                    <div class="contact-number" id="display-contact-2">+20 234 567 8901</div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-type">Local Hospital</div>
+                                    <div class="contact-number">+20 345 678 9012</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Medical History Section -->
+                    <section id="medical-section" class="dashboard-section-content">
+                        <div class="medical-grid">
+                            <div class="medical-card">
+                                <div class="card-title medical">
+                                    <i class="fas fa-diagnoses"></i>
+                                    <h4>Chronic Conditions</h4>
+                                </div>
+                                <div class="card-body">
+                                    <h5>Type 1 Diabetes Mellitus</h5>
+                                    <div class="medical-meta">
+                                        <span><i class="far fa-calendar"></i> Diagnosed: 2018</span>
+                                        <span><i class="fas fa-syringe"></i> Insulin-dependent</span>
+                                    </div>
+                                    <ul class="medical-list">
+                                        <li>Autoimmune etiology confirmed</li>
+                                        <li>No current complications detected</li>
+                                        <li>Regular endocrinology follow-up every 3 months</li>
+                                        <li>Uses continuous glucose monitor (CGM)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="medical-card">
+                                <div class="card-title medical">
+                                    <i class="fas fa-pills"></i>
+                                    <h4>Current Medications</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div class="medication-item">
+                                        <div class="med-name">Insulin Aspart (Rapid-acting)</div>
+                                        <div class="med-details">
+                                            <span><i class="far fa-clock"></i> Before meals</span>
+                                            <span><i class="fas fa-syringe"></i> Subcutaneous injection</span>
+                                        </div>
+                                        <div class="med-dose">Variable dose based on carb count</div>
+                                    </div>
+                                    
+                                    <div class="medication-item">
+                                        <div class="med-name">Insulin Glargine (Long-acting)</div>
+                                        <div class="med-details">
+                                            <span><i class="far fa-clock"></i> Once daily at bedtime</span>
+                                            <span><i class="fas fa-syringe"></i> Subcutaneous injection</span>
+                                        </div>
+                                        <div class="med-dose">45 units nightly</div>
+                                    </div>
+                                    
+                                    <div class="medication-item">
+                                        <div class="med-name">Glucagon Emergency Kit</div>
+                                        <div class="med-details">
+                                            <span><i class="fas fa-exclamation-triangle"></i> For severe hypoglycemia only</span>
+                                        </div>
+                                        <div class="med-dose">1 mg intramuscular</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="medical-card">
+                                <div class="card-title medical">
+                                    <i class="fas fa-allergies"></i>
+                                    <h4>Known Allergies</h4>
+                                </div>
+                                
+                                </div>
+                            </div>
+                            
+                            <div class="medical-card">
+                                <div class="card-title medical">
+                                    <i class="fas fa-stethoscope"></i>
+                                    <h4>Doctor Notes</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div class="note-header">
+                                        <div class="note-doctor">Dr. Ahmed Hassan, Endocrinologist</div>
+                                        <div class="note-date">Last updated: March 15, 2024</div>
+                                    </div>
+                                    <div class="note-content">
+                                        <p>Patient manages diabetes well with support from family. HbA1c consistently below 7.5% for past 3 years. Using Dexcom G6 CGM with good compliance.</p>
+                                        <p><strong>Emergency protocol:</strong> Family trained in glucagon administration.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-footer">
+                            <h5><i class="fas fa-info-circle"></i> Additional Information</h5>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Blood Type:</span>
+                                    <span class="info-value" id="display-blood-type-medical">O+</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Last HbA1c:</span>
+                                    <span class="info-value">8% (February 2026)</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Preferred Hospital:</span>
+                                    <span class="info-value">Cairo University Hospitals</span>
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- QR Code Section -->
+                    <section id="qr-section" class="dashboard-section-content">
+                        <div class="qr-card">
+                            <div class="qr-header">
+                                <h3><i class="fas fa-qrcode"></i> Your Medical QR Code</h3>
+                                <div class="qr-status active">Active</div>
+                            </div>
+                            
+                            <div class="qr-content">
+                                <div class="qr-visual">
+                                    <div class="qr-code-placeholder">
+                                        <!-- هنا يمكنك إضافة QR code حقيقي -->
+                                        <div class="qr-simulated">
+                                            <div class="qr-squares">
+                                                <div class="qr-square large"></div>
+                                                <div class="qr-square medium"></div>
+                                                <div class="qr-square small"></div>
+                                            </div>
+                                            <div class="qr-text">Scan this code in emergencies</div>
+                                        </div>
+                                    </div>
+                                    <div class="qr-actions">
+                                        <button class="btn btn-primary">
+                                            <i class="fas fa-download"></i> Download QR
+                                        </button>
+                                        <button class="btn btn-secondary">
+                                            <i class="fas fa-print"></i> Print
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="qr-info">
+                                    <h4>How to Use Your QR Code</h4>
+                                    <ul class="qr-instructions">
+                                        <li><i class="fas fa-check-circle"></i> Print and keep in your wallet/purse</li>
+                                        <li><i class="fas fa-check-circle"></i> Attach to your medical alert bracelet</li>
+                                        <li><i class="fas fa-check-circle"></i> Save on your phone as an image</li>
+                                        <li><i class="fas fa-check-circle"></i> Share with family members</li>
+                                    </ul>
+                                    
+                    
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Alert Modal -->
+        <div id="alert-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <i class="fas fa-bell emergency-bell"></i>
+                    <h2>Emergency Alert Triggered</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Emergency notification has been sent to:</strong></p>
+                    <div class="alert-recipients">
+                        <div class="recipient">
+                            <i class="fas fa-user"></i>
+                            <div>
+                                <div class="recipient-name">Primary Guardian</div>
+                                <div class="recipient-contact" id="alert-contact-1">+20 123 456 7890</div>
+                            </div>
+                        </div>
+                        <div class="recipient">
+                            <i class="fas fa-user"></i>
+                            <div>
+                                <div class="recipient-name">Secondary Contact</div>
+                                <div class="recipient-contact" id="alert-contact-2">+20 234 567 8901</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alert-message">
+                        <p><i class="fas fa-exclamation-circle"></i> <strong>Alert Message Sent:</strong> "MEDICAL EMERGENCY ALERT: <span id="alert-patient-name">Jody Fathy El-Atar</span>'s medical QR code has been scanned. Please respond immediately."</p>
+                    </div>
+                    <div class="alert-timestamp">
+                        <i class="far fa-clock"></i> Alert sent at <span id="current-time"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary modal-close-btn">OK</button>
+                    <a href="#instructions-section">
+                    <button class="btn btn-emergency">
+                        <i class="fas fa-phone-alt"></i> Call Emergency Services
+                    </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-col">
+                        <h4>About Sanad</h4>
+                        <p class="footer-desc">
+                            "Sanad" is a project that aims to provide innovative technical solutions to support patients in their health journey, by providing a secure and easily accessible digital health file.
+                        </p>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#dashboard" class="footer-link">Dashboard</a></li>
+                            <li><a href="Packages.html" class="footer-link">Packages</a></li>
+                            <li><a href="Our parterns.html" class="footer-link">Our Partners</a></li>
+                            <li><a href="#about" class="footer-link">About Sanad</a></li>
+                            <li><a href="#contact" class="footer-link">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Contact Us</h4>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-phone"></i> 01280144318</li>
+                            <li><i class="fas fa-envelope"></i> info@sand.com</li>
+                        </ul>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Support</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-copyright">
+                    <p>&copy; 2026 Sanad. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="profile1.js"></script>
+</body>
+</html>

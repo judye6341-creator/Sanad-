@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanad - Emergency Medical ID</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="proo.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+     <div class="page-container">
+        <header class="site-header">
+            <div class="container">
+                <div class="header-wrapper">
+                    <div class="brand-logo">
+                        <img src="1.png" alt="Sanad - Your First Health Support" class="logo-img">
+                        <div class="brand-text">
+                            <h1 class="bn">Sanad</h1>
+                            <p class="brand-tagline">Your First Health Support</p>
+                        </div>
+                    </div>
+                    
+                    <nav class="main-nav">
+                        <ul class="nav-list">
+                            <li><a href="index.html" class="nav-item">Home</a></li>
+                            <li><a href="profile1.html" class="nav-item">My Dashboard</a></li>
+                            <li><a href="Packages.html" class="nav-item">Packages</a></li>
+                            <li><a href="partner.html" class="nav-item">Our Partners</a></li>
+                            <li><a href="index.html#about" class="nav-item">About Sanad</a></li>
+                            <li><a href="#footer" class="nav-item">Contact Us</a></li>
+                        </ul>
+                    </nav>
+                    <a href="index.html">
+                    <button id="logout-btn" class="cta-btn logout-cta">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Emergency Data Edit Modal -->
+       
+
+       
+                <!-- Dashboard Sections -->
+                <div class="dashboard-sections">
+                    
+                    <!-- Emergency Info Section -->
+                    <section id="emergency-section" class="dashboard-section-content active">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-id-card"></i> Emergency Information</h3>
+                              
+                            </div>
+                            
+                            <div class="patient-grid">
+                                <div class="info-card">
+                                    <div class="info-label">
+                                        <i class="fas fa-user"></i> Full Name
+                                    </div>
+                                    <div class="info-value" id="display-name">Jody Fathy El-Atar</div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <div class="info-label">
+                                        <i class="fas fa-birthday-cake"></i> Age
+                                    </div>
+                                    <div class="info-value" id="display-age">17 years old</div>
+                                </div>
+                                
+                                <div class="info-card highlight">
+                                    <div class="info-label">
+                                        <i class="fas fa-exclamation-circle"></i> Medical Condition
+                                    </div>
+                                    <div class="info-value">
+                                        <span class="condition-tag" id="display-condition">Type 1 Diabetes</span>
+                                        <div class="condition-desc" id="display-condition-note">Insulin-dependent</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <div class="info-label">
+                                        <i class="fas fa-tint"></i> Blood Type
+                                    </div>
+                                    <div class="info-value" id="display-blood-type">O+</div>
+                                </div>
+                                
+                                <div class="info-card emergency">
+                                    <div class="info-label">
+                                        <i class="fas fa-phone-alt"></i> Emergency Contact
+                                    </div>
+                                    <div class="info-value">
+                                        <a href="tel:+201234567890" class="contact-link" id="display-phone">
+                                            <i class="fas fa-phone"></i> +20 123 456 7890
+                                        </a>
+                                        <div class="contact-note">Primary Guardian</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <div class="info-label">
+                                        <i class="fas fa-allergies"></i> Known Allergies
+                                    </div>
+                                    <div class="info-value" id="display-allergies">Penicillin (Anaphylaxis)</div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-footer">
+                                <div class="dashboard-nav">
+                                
+                
+                   <a href="Emergency.html"> <button class="btn btn-emergency" data-section="instructions">
+                        <i class="fas fa-first-aid"></i>
+                        <span>Emergency</span>
+                    </button></a>
+                     <a href="Main progile.html"><button class="btn btn-emergency" data-section="medical">
+                        <i class="fas fa-file-medical-alt"></i>
+                        <span>Medical History</span>
+                    </button></a>
+                            </div>
+                        </div>
+                    </section>
+                    
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-col">
+                        <h4>About Sanad</h4>
+                        <p class="footer-desc">
+                            "Sanad" is a project that aims to provide innovative technical solutions to support patients in their health journey, by providing a secure and easily accessible digital health file.
+                        </p>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#dashboard" class="footer-link">Dashboard</a></li>
+                            <li><a href="Packages.html" class="footer-link">Packages</a></li>
+                            <li><a href="Our parterns.html" class="footer-link">Our Partners</a></li>
+                            <li><a href="#about" class="footer-link">About Sanad</a></li>
+                            <li><a href="#contact" class="footer-link">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Contact Us</h4>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-phone"></i> 01280144318</li>
+                            <li><i class="fas fa-envelope"></i> info@sand.com</li>
+                        </ul>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Support</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-copyright">
+                    <p>&copy; 2026 Sanad. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+   
+</body>
+</html>
